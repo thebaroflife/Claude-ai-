@@ -1,0 +1,36 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{margin:0}
+.s{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:#123B44;
+  background:radial-gradient(900px 700px at 85% 8%,#FFFFFF 0%,transparent 60%),linear-gradient(170deg,#D8F1F4 0%,#BFE6EC 55%,#A9DCE4 100%)}
+.spark{position:absolute;color:#F59E2B;font-size:46px}
+.top{position:absolute;top:150px;left:0;right:0;text-align:center}
+.cat{display:inline-block;font-family:Fredoka,sans-serif;font-weight:700;font-size:58px;letter-spacing:.04em;color:#fff;padding:14px 46px;border-radius:999px;background:#F59E2B;box-shadow:0 10px 0 #C77A15}
+.cat.need{background:#2AA7B5;box-shadow:0 10px 0 #1C7F8A}.cat.want{background:#F59E2B}.cat.hack{background:#7C5CE6;box-shadow:0 10px 0 #5B3FC0}
+.rank{margin-top:34px;font-weight:800;font-size:40px;color:#1C7F8A;letter-spacing:.08em}
+.hook{position:absolute;top:360px;left:80px;right:80px;text-align:center;font-family:Fredoka,sans-serif;font-weight:700;font-size:96px;line-height:1.02;color:#123B44}
+.photo{position:absolute;top:800px;left:50%;width:540px;height:540px;margin-left:-270px;border-radius:50%;background:radial-gradient(circle,#fff 0%,rgba(255,255,255,.6) 70%);display:grid;place-items:center;box-shadow:0 30px 60px -30px rgba(18,59,68,.35)}
+.photo b{font-size:260px;line-height:1}
+.card{position:absolute;top:1400px;left:90px;right:90px;background:#fff;border-radius:48px;padding:40px 48px;box-shadow:0 24px 50px -24px rgba(18,59,68,.45)}
+.name{font-family:Fredoka,sans-serif;font-weight:700;font-size:58px;line-height:1.08}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:20px;gap:20px}
+.price{font-weight:800;font-size:64px;color:#F59E2B}
+.why{font-size:32px;font-weight:700;color:#4B7480;max-width:560px;line-height:1.25}
+.poll{position:absolute;top:1745px;left:0;right:0;text-align:center;font-weight:800;font-size:40px;color:#123B44}
+.brand{position:absolute;top:60px;left:0;right:0;text-align:center;font-weight:800;font-size:34px;color:#1C7F8A;letter-spacing:.06em}
+</style></head><body>
+<div class="s" id="s"></div>
+<script>
+const d=JSON.parse(decodeURIComponent(location.hash.slice(1)));
+const esc=t=>String(t??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const C={need:["NEEDS","need"],want:["WANTS","want"],hack:["HACKS","hack"]}[d.cat]||["PICKS","want"];
+document.getElementById("s").innerHTML=`
+<p class="brand">@THEGROWNUPCART</p>
+<span class="spark" style="top:250px;left:120px">✦</span><span class="spark" style="top:330px;right:130px;font-size:34px">✦</span><span class="spark" style="top:1340px;right:90px;font-size:30px">✦</span>
+<div class="top"><span class="cat ${C[1]}">${C[0]}</span><p class="rank">${esc(d.rank||"TOP 5 THIS WEEK")}</p></div>
+<p class="hook">${esc(d.hook)}</p>
+<div class="photo"><b>${esc(d.emoji||"🛒")}</b></div>
+<div class="card"><p class="name" style="margin:0">${esc(d.name)}</p><div class="row"><span class="why">${esc(d.why)}</span><span class="price">${esc(d.price)}</span></div></div>
+<p class="poll">${esc(d.poll||"Would you get this? 👇 YES / NO")}</p>`;
+</script></body></html>
